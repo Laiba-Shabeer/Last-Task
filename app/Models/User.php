@@ -23,4 +23,15 @@ class User extends Authenticatable
         'preferences' => 'array',
         'password' => 'hashed',
     ];
+    protected static function booted()
+{
+    static::created(function ($user) {
+        $user->wallet()->create();
+    });
+}
+
+public function wallet()
+{
+    return $this->hasOne(Wallet::class);
+}
 }
